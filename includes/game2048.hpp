@@ -15,6 +15,10 @@ private:
     std::vector<int> Reduce(std::vector<int>);
     void DrawTile(int midX, int midY, int dimRec, const char* text);
     void GenerateColors();
+    void UpdateUp(int[4][4], int[4][4]);
+    void UpdateDown(int[4][4], int[4][4]);
+    void UpdateLeft(int[4][4], int[4][4]);
+    void UpdateRight(int[4][4], int[4][4]);
 
 public:
     Game2048();

@@ -63,3 +63,75 @@ std::vector<int> Game2048::Reduce(std::vector<int> v){
 
     return reduced;
 }
+
+void Game2048::UpdateUp(int currGrid[4][4], int newGrid[4][4]){
+    std::vector<int> v;
+    for(int j=0; j<4; j++){
+        v.clear();
+
+        for(int i=0; i<4; i++){
+            if(currGrid[i][j]!=0)
+                v.push_back(currGrid[i][j]);
+            newGrid[i][j]=0;
+        }
+
+        v=Reduce(v);
+
+        for(int i=0, vi=0; vi<v.size(); i++, vi++)
+            newGrid[i][j]=v[vi];
+    }
+}
+
+void Game2048::UpdateDown(int currGrid[4][4], int newGrid[4][4]){
+    std::vector<int> v;
+    for(int j=0; j<4; j++){
+        v.clear();
+
+        for(int i=3; i>=0; i--){
+            if(currGrid[i][j]!=0)
+                v.push_back(currGrid[i][j]);
+            newGrid[i][j]=0;
+        }
+
+        v=Reduce(v);
+
+        for(int i=3, vi=0; vi<v.size(); i--, vi++)
+            newGrid[i][j]=v[vi];
+    }
+}
+
+void Game2048::UpdateLeft(int currGrid[4][4], int newGrid[4][4]){
+    std::vector<int> v;
+    for(int i=0; i<4; i++){
+        v.clear();
+
+        for(int j=0; j<4; j++){
+            if(currGrid[i][j]!=0)
+                v.push_back(currGrid[i][j]);
+            newGrid[i][j]=0;
+        }
+
+        v=Reduce(v);
+
+        for(int j=0, vi=0; vi<v.size(); j++, vi++)
+            newGrid[i][j]=v[vi];
+    }
+}
+
+void Game2048::UpdateRight(int currGrid[4][4], int newGrid[4][4]){
+    std::vector<int> v;
+    for(int i=0; i<4; i++){
+        v.clear();
+
+        for(int j=3; j>=0; j--){
+            if(currGrid[i][j]!=0)
+                v.push_back(currGrid[i][j]);
+            newGrid[i][j]=0;
+        }
+
+        v=Reduce(v);
+
+        for(int j=3, vi=0; vi<v.size(); j--, vi++)
+            newGrid[i][j]=v[vi];
+    }
+}
