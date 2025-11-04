@@ -13,5 +13,5 @@ include_directories(raylib-cpp/include)
 file(GLOB_RECURSE CPP_SRC_FILES src/*.cpp)
 add_executable (${CMAKE_PROJECT_NAME} ${CPP_SRC_FILES})
 
-target_compile_options(${CMAKE_PROJECT_NAME} PRIVATE -Wall -O3)
+target_compile_options(${CMAKE_PROJECT_NAME} PRIVATE -Wall -O0)
 target_link_libraries(${CMAKE_PROJECT_NAME} PRIVATE raylib)

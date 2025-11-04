@@ -5,6 +5,11 @@
 #include "../includes/game2048.hpp"
 
 Game2048::Game2048(){
+    for(int i=0; i<4; i++){
+        for(int j=0; j<4; j++)
+            grid[i][j]=0;
+    }
+
     Put2OnRandomPos(grid);
     Put2OnRandomPos(grid);
     GenerateColors();
@@ -49,7 +54,7 @@ std::vector<int> Game2048::Reduce(std::vector<int> v){
     int len=v.size();
 
     for(int i=0; i<len; i++){
-        if(i==3){
+        if(i==len-1){
             reduced.push_back(v[i]);
             continue;
         }
@@ -134,4 +139,84 @@ void Game2048::UpdateRight(int currGrid[4][4], int newGrid[4][4]){
         for(int j=3, vi=0; vi<v.size(); j--, vi++)
             newGrid[i][j]=v[vi];
     }
+}
+
+void Game2048::Update(){
+    if(!IsKeyDown(KEY_UP))
+        activeUp=true;
+    if(!IsKeyDown(KEY_DOWN))
+        activeDown=true;
+    if(!IsKeyDown(KEY_LEFT))
+        activeLeft=true;
+    if(!IsKeyDown(KEY_RIGHT))
+        activeRight=true;
+
+    int newGrid[4][4];
+
+    if(IsKeyDown(KEY_UP) && activeUp){
+        UpdateUp(grid, newGrid);
+        activeUp=false;
+    }
+    else if(IsKeyDown(KEY_DOWN) && activeDown){
+        UpdateDown(grid, newGrid);
+        activeDown=false;
+    }
+    else if(IsKeyDown(KEY_LEFT) && activeLeft){
+        UpdateLeft(grid, newGrid);
+        activeLeft=false;
+    }
+    else if(IsKeyDown(KEY_RIGHT) && activeRight){
+        UpdateRight(grid, newGrid);
+        activeRight=false;
+    }
+    else return;
+
+    bool changed=false;
+
+    for(int i=0; i<4; i++){
+        for(int j=0; j<4; j++){
+            if(grid[i][j]!=newGrid[i][j])
+                changed=true;
+        }
+    }
+
+    if(!changed)
+        return;
+
+    avalableUndo=false;
+
+    for(int i=0; i<4; i++){
+        for(int j=0; j<4; j++)
+            last[i][j]=grid[i][j];
+    }
+
+    for(int i=0; i<4; i++){
+        for(int j=0; j<4; j++)
+            grid[i][j]=newGrid[i][j];
+    }
+
+    Put2OnRandomPos(grid);
+}
+
+void Game2048::DrawTile(float midX, float midY, float tileDim, float fontSize, const char* text, int valTile){
+    DrawRectangle(midX-tileDim/2.0, midY-tileDim/2.0, tileDim, tileDim, tileColor[valTile]);
+    
+    if(valTile!=0)
+        DrawText(text, midX-MeasureText(text, fontSize)/2.0, midY-fontSize/2.0, fontSize, BLACK);
+}
+
+void Game2048::Draw(){
+    for(int i=0; i<4; i++){
+        for(int j=0; j<4; j++){
+            DrawTile(j*len/4+len/8, i*len/4+len/8, len/4, 60, TextFormat("%i", (1<<grid[i][j])), grid[i][j]);
+        }
+    }
+
+    DrawLine(0, len/4, len, len/4, BLACK);
+    DrawLine(0, 2*len/4, len, 2*len/4, BLACK);
+    DrawLine(0, 3*len/4, len, 3*len/4, BLACK);
+
+    DrawLine(len/4, 0, len/4, len, BLACK);
+    DrawLine(2*len/4, 0, 2*len/4, len, BLACK);
+    DrawLine(3*len/4, 0, 3*len/4, len, BLACK);
 }
