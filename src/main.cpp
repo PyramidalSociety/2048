@@ -1,15 +1,19 @@
 #include <raylib.h>
-
+#include "../includes/game2048.hpp"
 int main(){
-    InitWindow(1300, 900, "2048");
+    InitWindow(1250, 1000, "2048");
     SetTargetFPS(60);
+
+    Game2048 game;
 
     while(!WindowShouldClose()){
         BeginDrawing();
 
         ClearBackground(BLACK);
-        DrawText("First commit", GetScreenWidth()/2.0-MeasureText("First commit", 80)/2.0, GetScreenHeight()/2.0-40, 80, WHITE);
-
+        
+        game.Update();
+        game.Draw();
+        
         EndDrawing();
     }
 
