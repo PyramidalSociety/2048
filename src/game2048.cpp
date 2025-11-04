@@ -32,12 +32,34 @@ void Game2048::GenerateColors(){
 
 void Game2048::Put2OnRandomPos(int currGrid[4][4]){
     std::vector<std::pair<int, int> > emptyTiles;
+
     for(int i=0; i<4; i++){
         for(int j=0; j<4; j++){
             if(currGrid[i][j]==0)
                 emptyTiles.push_back(std::make_pair(i, j));
         }
     }
+
     int rndPos=GetRandomValue(0, emptyTiles.size()-1);
     currGrid[emptyTiles[rndPos].first][emptyTiles[rndPos].second]=1;
+}
+
+std::vector<int> Game2048::Reduce(std::vector<int> v){
+    std::vector<int> reduced;
+    int len=v.size();
+
+    for(int i=0; i<len; i++){
+        if(i==3){
+            reduced.push_back(v[i]);
+            continue;
+        }
+
+        if(v[i]==v[i+1]){
+            reduced.push_back(v[i]+1);
+            i++;
+        }
+        else reduced.push_back(v[i]);
+    }
+
+    return reduced;
 }
