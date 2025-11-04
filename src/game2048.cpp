@@ -1,0 +1,43 @@
+#include <raylib.h>
+#include <vector>
+#include <utility>
+
+#include "../includes/game2048.hpp"
+
+Game2048::Game2048(){
+    Put2OnRandomPos(grid);
+    Put2OnRandomPos(grid);
+    GenerateColors();
+}
+
+void Game2048::GenerateColors(){
+    tileColor[0]={205, 193, 180, 255};
+    tileColor[1]={238, 228, 218, 255};
+    tileColor[2]={237, 224, 200, 255};
+    tileColor[3]={242, 177, 121, 255};
+    tileColor[4]={245, 149, 99, 255};
+    tileColor[5]={246, 124, 95, 255};
+    tileColor[6]={246, 94, 59, 255};
+    tileColor[7]={237, 207, 114, 255};
+    tileColor[8]={237, 204, 97, 255};
+    tileColor[9]={237, 200, 80, 255};
+    tileColor[10]={237, 197, 63, 255};
+    tileColor[11]={237, 194, 46, 255};
+    tileColor[12]={60, 58, 50, 255};
+    tileColor[13]={55, 45, 35, 255};
+    tileColor[14]={45, 35, 25, 255};
+    tileColor[15]={35, 25, 15, 255};
+    tileColor[16]={25, 15, 5, 255};
+}
+
+void Game2048::Put2OnRandomPos(int currGrid[4][4]){
+    std::vector<std::pair<int, int> > emptyTiles;
+    for(int i=0; i<4; i++){
+        for(int j=0; j<4; j++){
+            if(currGrid[i][j]==0)
+                emptyTiles.push_back(std::make_pair(i, j));
+        }
+    }
+    int rndPos=GetRandomValue(0, emptyTiles.size()-1);
+    currGrid[emptyTiles[rndPos].first][emptyTiles[rndPos].second]=1;
+}
