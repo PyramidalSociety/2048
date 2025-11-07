@@ -180,7 +180,7 @@ void Game2048::Update() {
     if(!changed)
         return;
 
-    availableUndo = false;
+    availableUndo = true;
 
     for(int i = 0; i < 4; i++) {
         for(int j = 0; j < 4; j++)
@@ -215,4 +215,20 @@ void Game2048::Draw() {
     DrawLine(len / 4, 0, len / 4, len, BLACK);
     DrawLine(2 * len / 4, 0, 2 * len / 4, len, BLACK);
     DrawLine(3 * len / 4, 0, 3 * len / 4, len, BLACK);
+}
+
+bool Game2048::GetUndo() {
+    return availableUndo;
+}
+
+void Game2048::Undo() {
+    if(!availableUndo)
+        return;
+
+    availableUndo = false;
+    for(int i = 0; i < 4; i++) {
+        for(int j = 0; j < 4; j++) {
+            grid[i][j] = last[i][j];
+        }
+    }
 }
