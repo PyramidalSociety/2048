@@ -28,4 +28,7 @@ public:
     void Draw();
     void ContinueGame();
     void Update();
+
+    bool GetUndo();
+    void Undo();
 };
