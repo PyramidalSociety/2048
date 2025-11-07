@@ -27,3 +27,23 @@ bool Button::IsClicked() {
 
     return (IsMouseButtonDown(MOUSE_LEFT_BUTTON) && CheckCollisionPointRec(GetMousePosition(), rec));
 }
+
+UndoButton::UndoButton(const char* pathToTexture, const char* pathToGrayTexture, float midX, float midY, int width, int height) : Button(pathToTexture, midX, midY, width, height) {
+    Image grayTextureImg = LoadImage(pathToGrayTexture);
+
+    ImageResize(&grayTextureImg, width, height);
+    grayTexture = LoadTextureFromImage(grayTextureImg);
+    UnloadImage(grayTextureImg);
+}
+
+UndoButton::~UndoButton() {
+    UnloadTexture(texture);
+    UnloadTexture(grayTexture);
+}
+
+void UndoButton::Draw(bool availableUndo) {
+    if(availableUndo)
+        DrawTextureV(texture, pos, WHITE);
+    else
+        DrawTextureV(grayTexture, pos, WHITE);
+}

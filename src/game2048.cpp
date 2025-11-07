@@ -180,7 +180,7 @@ void Game2048::Update() {
     if(!changed)
         return;
 
-    avalableUndo = false;
+    availableUndo = false;
 
     for(int i = 0; i < 4; i++) {
         for(int j = 0; j < 4; j++)

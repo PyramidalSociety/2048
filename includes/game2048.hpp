@@ -8,7 +8,7 @@ private:
     int grid[4][4], last[4][4];
     int target = 11;
     float len = 1000;
-    bool avalableUndo = false;
+    bool availableUndo = false;
     Color tileColor[17];
     void GenerateColors();
 
