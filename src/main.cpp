@@ -1,11 +1,12 @@
+#include <raylib.h>
 #include <filesystem>
 #include "../includes/game2048.hpp"
 #include "../includes/button.hpp"
+#include "../includes/win_lose_screen.hpp"
 
 int main() {
     InitWindow(1300, 1000, "2048");
     SetTargetFPS(60);
-
     Game2048 game;
 
     std::filesystem::path workingDir = std::filesystem::current_path();
@@ -18,7 +19,7 @@ int main() {
 
         game.Update();
 
-        if(Undo.IsClicked())
+        if(Undo.IsClicked() || IsKeyDown(KEY_Z))
             game.Undo();
 
         game.Draw();
@@ -26,6 +27,6 @@ int main() {
 
         EndDrawing();
     }
-
+    LoseScreen();
     CloseWindow();
 }
