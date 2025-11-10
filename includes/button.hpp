@@ -24,3 +24,19 @@ public:
 
     void Draw(bool availableUndo);
 };
+
+class TextRec {
+private:
+    void DrawRec();
+protected:
+    const char* text;
+    float fontSize;
+    float width, height;
+    Color COLOR, FONTCOLOR;
+    Vector2 pos;
+
+    void DrawTxt();
+public:
+    TextRec(const char* text, float midX, float midY, float fontSize, Color COLOR, Color FONTCOLOR);
+    void Draw();
+};

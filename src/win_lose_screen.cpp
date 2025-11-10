@@ -4,7 +4,8 @@
 #include "../includes/button.hpp"
 
 int LoseScreen() {
-    Vector2 posTitle = {(GetScreenWidth() - MeasureText("You lost!", 80)) / 2.0f, GetScreenHeight() / 3.0f - 40};
+    TextRec title("You lost!", GetScreenWidth() / 2.0f, GetScreenHeight() / 3.0f, 80, GREEN, BLACK);
+
     std::filesystem::path workingDir = std::filesystem::current_path();
 
     Button exit((workingDir / "textures/exit.png").c_str(), 2 * GetScreenWidth() / 3.0f, 2 * GetScreenHeight() / 3.0f, 200, 200);
@@ -17,9 +18,7 @@ int LoseScreen() {
 
         ClearBackground(WHITE);
 
-        DrawRectangleRounded(Rectangle{posTitle.x - 20, posTitle.y - 20, MeasureText("You lost!", 80) + 40.f, 120}, 0.5, 1, GREEN);
-        DrawText("You lost!", posTitle.x, posTitle.y, 80, BLACK);
-
+        title.Draw();
         exit.Draw();
         retry.Draw();
 

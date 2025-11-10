@@ -27,6 +27,6 @@ int main() {
 
         EndDrawing();
     }
-    LoseScreen();
+
     CloseWindow();
 }

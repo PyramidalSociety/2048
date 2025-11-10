@@ -47,3 +47,26 @@ void UndoButton::Draw(bool availableUndo) {
     else
         DrawTextureV(grayTexture, pos, WHITE);
 }
+
+TextRec::TextRec(const char* text, float midX, float midY, float fontSize, Color COLOR, Color FONTCOLOR) : text(text),
+                                                                                                           fontSize(fontSize),
+                                                                                                           COLOR(COLOR),
+                                                                                                           FONTCOLOR(FONTCOLOR) {
+    pos.x = midX - MeasureText(text, fontSize) / 2.0f;
+    pos.y = midY - fontSize / 2.0f;
+    width = MeasureText(text, fontSize);
+    height = fontSize;
+}
+
+void TextRec::DrawTxt() {
+    DrawText(text, pos.x, pos.y, fontSize, FONTCOLOR);
+}
+
+void TextRec::DrawRec() {
+    DrawRectangleRounded(Rectangle{pos.x - fontSize / 4.0f, pos.y - fontSize / 4.0f, width + fontSize / 2.0f, height + fontSize / 2.0f}, 0.5, 0, COLOR);
+}
+
+void TextRec::Draw() {
+    DrawRec();
+    DrawTxt();
+}
