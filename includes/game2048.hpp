@@ -26,9 +26,12 @@ public:
     Game2048();
 
     void Draw();
-    void ContinueGame();
     void Update();
 
     bool GetUndo();
     void Undo();
+
+    bool checkLose();
+    bool checkWin();
+    void continueGame();
 };
