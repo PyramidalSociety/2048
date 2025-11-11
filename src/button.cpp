@@ -94,5 +94,5 @@ void TextButton::Draw() {
 bool TextButton::IsClicked() {
     Rectangle rec = {pos.x - fontSize / 4.0f, pos.y - fontSize / 4.0f, width + fontSize / 2.0f, height + fontSize / 2.0f};
 
-    return CheckCollisionPointRec(GetMousePosition(), rec);
+    return (CheckCollisionPointRec(GetMousePosition(), rec) && IsMouseButtonPressed(MOUSE_LEFT_BUTTON));
 }

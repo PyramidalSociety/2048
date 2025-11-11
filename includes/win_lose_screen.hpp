@@ -1,5 +1,5 @@
 #pragma once
 
-int StartScreen();
+bool StartScreen();
 int WinScreen();
 int LoseScreen();
