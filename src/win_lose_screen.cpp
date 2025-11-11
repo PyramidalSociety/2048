@@ -8,8 +8,8 @@ int LoseScreen() {
 
     std::filesystem::path workingDir = std::filesystem::current_path();
 
-    Button retry((workingDir / "textures/retry.png").c_str(), GetScreenWidth() / 3.0f, 2 * GetScreenHeight() / 3.0f, 200, 200);
-    Button exit((workingDir / "textures/exit.png").c_str(), 2 * GetScreenWidth() / 3.0f, 2 * GetScreenHeight() / 3.0f, 200, 200);
+    Button retry((workingDir / "../textures/retry.png").c_str(), GetScreenWidth() / 3.0f, 2 * GetScreenHeight() / 3.0f, 200, 200);
+    Button exit((workingDir / "../textures/exit.png").c_str(), 2 * GetScreenWidth() / 3.0f, 2 * GetScreenHeight() / 3.0f, 200, 200);
 
     int option = 0;
 
@@ -42,9 +42,9 @@ int WinScreen() {
 
     std::filesystem::path workingDir = std::filesystem::current_path();
 
-    Button continueBtn((workingDir / "textures/continue.png").c_str(), GetScreenWidth() / 4.0f, 2 * GetScreenHeight() / 3.0f, 200, 200);
-    Button retry((workingDir / "textures/retry.png").c_str(), 2 * GetScreenWidth() / 4.0f, 2 * GetScreenHeight() / 3.0f, 200, 200);
-    Button exit((workingDir / "textures/exit.png").c_str(), 3 * GetScreenWidth() / 4.0f, 2 * GetScreenHeight() / 3.0f, 200, 200);
+    Button continueBtn((workingDir / "../textures/continue.png").c_str(), GetScreenWidth() / 4.0f, 2 * GetScreenHeight() / 3.0f, 200, 200);
+    Button retry((workingDir / "../textures/retry.png").c_str(), 2 * GetScreenWidth() / 4.0f, 2 * GetScreenHeight() / 3.0f, 200, 200);
+    Button exit((workingDir / "../textures/exit.png").c_str(), 3 * GetScreenWidth() / 4.0f, 2 * GetScreenHeight() / 3.0f, 200, 200);
 
     int option = 0;
 
@@ -74,4 +74,36 @@ int WinScreen() {
         option = 2;
 
     return option;
+}
+
+bool StartScreen() {
+    TextRec title("2048", GetScreenWidth() / 2.0f, GetScreenHeight() / 5.0f, 120, GREEN, BLACK);
+
+    TextButton start("Start game", GetScreenWidth() / 2.0f, 3 * GetScreenHeight() / 5.0f, 80, GREEN, DARKGREEN, BLACK);
+    TextButton exit("Exit", GetScreenWidth() / 2.0f, 4 * GetScreenHeight() / 5.0f, 80, GREEN, DARKGREEN, BLACK);
+
+    int shouldStart = 0;
+
+    while(!WindowShouldClose() && !shouldStart) {
+        BeginDrawing();
+
+        ClearBackground(WHITE);
+
+        title.Draw();
+        start.Draw();
+        exit.Draw();
+
+        if(start.IsClicked())
+            shouldStart = 1;
+
+        if(exit.IsClicked())
+            shouldStart = 2;
+
+        EndDrawing();
+    }
+
+    if(shouldStart == 2)
+        shouldStart = 0;
+
+    return shouldStart;
 }

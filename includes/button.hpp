@@ -40,3 +40,16 @@ public:
     TextRec(const char* text, float midX, float midY, float fontSize, Color COLOR, Color FONTCOLOR);
     void Draw();
 };
+
+class TextButton : public TextRec {
+private:
+    Color HOVERCOLOR;
+
+    void DrawRec();
+public:
+    TextButton(const char* text, float midX, float midY, float fontSize, Color COLOR, Color HOVERCOLOR, Color FONTCOLOR);
+
+    void Draw();
+
+    bool IsClicked();
+};
