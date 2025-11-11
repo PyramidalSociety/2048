@@ -20,8 +20,6 @@ private:
     void UpdateDown(int currGrid[4][4], int newGrid[4][4]);
     void UpdateLeft(int currGrid[4][4], int newGrid[4][4]);
     void UpdateRight(int currGrid[4][4], int newGrid[4][4]);
-
-    bool activeUp = true, activeDown = true, activeLeft = true, activeRight = true;
 public:
     Game2048();
 

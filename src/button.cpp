@@ -25,7 +25,7 @@ void Button::Draw() {
 bool Button::IsClicked() {
     Rectangle rec = {pos.x, pos.y, width, heigth};
 
-    return (IsMouseButtonDown(MOUSE_LEFT_BUTTON) && CheckCollisionPointRec(GetMousePosition(), rec));
+    return (IsMouseButtonPressed(MOUSE_LEFT_BUTTON) && CheckCollisionPointRec(GetMousePosition(), rec));
 }
 
 UndoButton::UndoButton(const char* pathToTexture, const char* pathToGrayTexture, float midX, float midY, int width, int height) : Button(pathToTexture, midX, midY, width, height) {

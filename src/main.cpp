@@ -8,7 +8,9 @@ bool gameplay() {
     Game2048 game;
 
     std::filesystem::path workingDir = std::filesystem::current_path();
-    UndoButton Undo((workingDir / "textures/undo.png").c_str(), (workingDir / "textures/undo_gray.png").c_str(), 1150, 500, 200, 200);
+    UndoButton undo((workingDir / "textures/undo.png").c_str(), (workingDir / "textures/undo_gray.png").c_str(), 1000 + (GetScreenWidth() - 1000) / 2.0f, GetScreenHeight() / 4.0f, 200, 200);
+    Button retry((workingDir / "textures/retry.png").c_str(), 1000 + (GetScreenWidth() - 1000) / 2.0f, 2 * GetScreenHeight() / 4.0f, 200, 200);
+    Button exit((workingDir / "textures/exit.png").c_str(), 1000 + (GetScreenWidth() - 1000) / 2.0f, 3 * GetScreenHeight() / 4.0f, 200, 200);
 
     int option = 0;
 
@@ -33,11 +35,19 @@ bool gameplay() {
 
         game.Update();
 
-        if(Undo.IsClicked() || IsKeyDown(KEY_Z))
+        if(undo.IsClicked() || IsKeyPressed(KEY_Z))
             game.Undo();
 
         game.Draw();
-        Undo.Draw(game.GetUndo());
+        undo.Draw(game.GetUndo());
+        retry.Draw();
+        exit.Draw();
+
+        if(retry.IsClicked())
+            option = 1;
+
+        if(exit.IsClicked())
+            option = 2;
 
         EndDrawing();
     }
