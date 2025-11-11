@@ -31,4 +31,6 @@ public:
 
     bool GetUndo();
     void Undo();
+
+    bool checkLose();
 };

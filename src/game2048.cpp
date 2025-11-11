@@ -232,3 +232,28 @@ void Game2048::Undo() {
         }
     }
 }
+
+bool Game2048::checkLose() {
+    for(int i = 0; i < 4; i++) {
+        for(int j = 0; j < 4; j++) {
+            if(grid[i][j] == 0)
+                return false;
+        }
+    }
+
+    for(int i = 1; i <= 2; i++) {
+        for(int j = 0; j < 4; j++) {
+            if(grid[i][j] == grid[i - 1][j] || grid[i][j] == grid[i + 1][j])
+                return false;
+        }
+    }
+
+    for(int i = 0; i < 4; i++) {
+        for(int j = 1; j <= 2; j++) {
+            if(grid[i][j] == grid[i][j - 1] || grid[i][j] == grid[i][j + 1])
+                return false;
+        }
+    }
+
+    return true;
+}

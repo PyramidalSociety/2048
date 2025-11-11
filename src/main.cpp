@@ -4,15 +4,22 @@
 #include "../includes/button.hpp"
 #include "../includes/win_lose_screen.hpp"
 
-int main() {
-    InitWindow(1300, 1000, "2048");
-    SetTargetFPS(60);
+bool gameplay() {
     Game2048 game;
 
     std::filesystem::path workingDir = std::filesystem::current_path();
     UndoButton Undo((workingDir / "textures/undo.png").c_str(), (workingDir / "textures/undo_gray.png").c_str(), 1150, 500, 200, 200);
 
-    while(!WindowShouldClose()) {
+    int option = 0;
+
+    while(!WindowShouldClose() && !option) {
+        if(game.checkLose()) {
+            option = LoseScreen();
+        }
+
+        if(option != 0)
+            break;
+
         BeginDrawing();
 
         ClearBackground(WHITE);
@@ -27,6 +34,20 @@ int main() {
 
         EndDrawing();
     }
+
+    if(option == 0 || option == 2)
+        return false;
+
+    return true;
+}
+
+int main() {
+    InitWindow(1300, 1000, "2048");
+    SetTargetFPS(60);
+
+    bool retry = 1;
+    while(retry)
+        retry = gameplay();
 
     CloseWindow();
 }
