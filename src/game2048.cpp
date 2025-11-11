@@ -257,3 +257,17 @@ bool Game2048::checkLose() {
 
     return true;
 }
+
+bool Game2048::checkWin() {
+    for(int i = 0; i < 4; i++) {
+        for(int j = 0; j < 4; j++) {
+            if(grid[i][j] == target)
+                return true;
+        }
+    }
+    return false;
+}
+
+void Game2048::continueGame() {
+    target++;
+}

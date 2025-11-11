@@ -13,8 +13,15 @@ bool gameplay() {
     int option = 0;
 
     while(!WindowShouldClose() && !option) {
-        if(game.checkLose()) {
+        if(game.checkLose())
             option = LoseScreen();
+
+        if(game.checkWin())
+            option = WinScreen();
+
+        if(option == 3) {
+            game.continueGame();
+            option = 0;
         }
 
         if(option != 0)
