@@ -142,30 +142,17 @@ void Game2048::UpdateRight(int currGrid[4][4], int newGrid[4][4]) {
 }
 
 void Game2048::Update() {
-    if(!IsKeyDown(KEY_UP))
-        activeUp = true;
-    if(!IsKeyDown(KEY_DOWN))
-        activeDown = true;
-    if(!IsKeyDown(KEY_LEFT))
-        activeLeft = true;
-    if(!IsKeyDown(KEY_RIGHT))
-        activeRight = true;
-
     int newGrid[4][4];
 
-    if(IsKeyDown(KEY_UP) && activeUp) {
+    if(IsKeyPressed(KEY_UP))
         UpdateUp(grid, newGrid);
-        activeUp = false;
-    } else if(IsKeyDown(KEY_DOWN) && activeDown) {
+    else if(IsKeyPressed(KEY_DOWN))
         UpdateDown(grid, newGrid);
-        activeDown = false;
-    } else if(IsKeyDown(KEY_LEFT) && activeLeft) {
+    else if(IsKeyPressed(KEY_LEFT))
         UpdateLeft(grid, newGrid);
-        activeLeft = false;
-    } else if(IsKeyDown(KEY_RIGHT) && activeRight) {
+    else if(IsKeyPressed(KEY_RIGHT))
         UpdateRight(grid, newGrid);
-        activeRight = false;
-    } else
+    else
         return;
 
     bool changed = false;
