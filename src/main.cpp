@@ -8,9 +8,9 @@ bool gameplay() {
     Game2048 game;
 
     std::filesystem::path workingDir = std::filesystem::current_path();
-    UndoButton undo((workingDir / "../textures/undo.png").c_str(), (workingDir / "../textures/undo_gray.png").c_str(), 1000 + (GetScreenWidth() - 1000) / 2.0f, GetScreenHeight() / 4.0f, 200, 200);
-    Button retry((workingDir / "../textures/retry.png").c_str(), 1000 + (GetScreenWidth() - 1000) / 2.0f, 2 * GetScreenHeight() / 4.0f, 200, 200);
-    Button exit((workingDir / "../textures/exit.png").c_str(), 1000 + (GetScreenWidth() - 1000) / 2.0f, 3 * GetScreenHeight() / 4.0f, 200, 200);
+    UndoButton undo((workingDir / "textures/undo.png").c_str(), (workingDir / "textures/undo_gray.png").c_str(), 1000 + (GetScreenWidth() - 1000) / 2.0f, GetScreenHeight() / 4.0f, 200, 200);
+    Button retry((workingDir / "textures/retry.png").c_str(), 1000 + (GetScreenWidth() - 1000) / 2.0f, 2 * GetScreenHeight() / 4.0f, 200, 200);
+    Button exit((workingDir / "textures/exit.png").c_str(), 1000 + (GetScreenWidth() - 1000) / 2.0f, 3 * GetScreenHeight() / 4.0f, 200, 200);
 
     int option = 0;
 
