@@ -9,7 +9,7 @@ private:
     int target = 11;
     float len = 1000;
     bool availableUndo = false;
-    Color tileColor[17];
+    Color tileColor[17], tileFontColor[17];
     void GenerateColors();
 
     void Put2OnRandomPos(int currGrid[4][4]);
