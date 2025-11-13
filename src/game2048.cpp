@@ -201,7 +201,7 @@ void Game2048::Update() {
 }
 
 void Game2048::DrawTile(float midX, float midY, float tileDim, float fontSize, const char* text, int valTile) {
-    DrawRectangle(midX - tileDim / 2.0, midY - tileDim / 2.0, tileDim, tileDim, tileColor[valTile]);
+    DrawRectangleRounded(Rectangle{midX - tileDim / 2.0f + tileDim / 40.0f, midY - tileDim / 2.0f + tileDim / 40.0f, tileDim - tileDim / 20.0f, tileDim - tileDim / 20.0f}, 0.15, 0, tileColor[valTile]);
 
     if(valTile != 0)
         DrawText(text, midX - MeasureText(text, fontSize) / 2.0, midY - fontSize / 2.0, fontSize, tileFontColor[valTile]);
@@ -213,13 +213,6 @@ void Game2048::Draw() {
             DrawTile(j * len / 4 + len / 8, i * len / 4 + len / 8, len / 4, 60, TextFormat("%i", (1 << grid[i][j])), grid[i][j]);
         }
     }
-
-    DrawLine(0, len / 4, len, len / 4, BLACK);
-    DrawLine(0, 2 * len / 4, len, 2 * len / 4, BLACK);
-    DrawLine(0, 3 * len / 4, len, 3 * len / 4, BLACK);
-    DrawLine(len / 4, 0, len / 4, len, BLACK);
-    DrawLine(2 * len / 4, 0, 2 * len / 4, len, BLACK);
-    DrawLine(3 * len / 4, 0, 3 * len / 4, len, BLACK);
 }
 
 bool Game2048::GetUndo() {
