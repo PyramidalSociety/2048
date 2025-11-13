@@ -7,7 +7,7 @@
 bool gameplay() {
     Game2048 game;
 
-    Color bgColor = {18, 18, 18, 255};
+    Color BgColor = {18, 18, 18, 255};
 
     std::filesystem::path workingDir = std::filesystem::current_path();
     UndoButton undo((workingDir / "textures/undo.png").c_str(), (workingDir / "textures/undo_gray.png").c_str(), 1000 + (GetScreenWidth() - 1000) / 2.0f, GetScreenHeight() / 4.0f, 200, 200);
@@ -33,7 +33,7 @@ bool gameplay() {
 
         BeginDrawing();
 
-        ClearBackground(bgColor);
+        ClearBackground(BgColor);
 
         game.Update();
 

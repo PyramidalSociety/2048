@@ -4,7 +4,9 @@
 #include "../includes/button.hpp"
 
 int LoseScreen() {
-    TextRec title("You lost!", GetScreenWidth() / 2.0f, GetScreenHeight() / 3.0f, 80, GREEN, BLACK);
+    Color BgColor = {18, 18, 18, 255}, TitleBg = {31, 31, 31, 255}, TitleFontColor = {57, 255, 20, 255};
+
+    TextRec title("You lost!", GetScreenWidth() / 2.0f, GetScreenHeight() / 3.0f, 80, TitleBg, TitleFontColor);
 
     std::filesystem::path workingDir = std::filesystem::current_path();
 
@@ -16,7 +18,7 @@ int LoseScreen() {
     while(!WindowShouldClose() && !option) {
         BeginDrawing();
 
-        ClearBackground(WHITE);
+        ClearBackground(BgColor);
 
         title.Draw();
         exit.Draw();
@@ -38,7 +40,9 @@ int LoseScreen() {
 }
 
 int WinScreen() {
-    TextRec title("You won!", GetScreenWidth() / 2.0f, GetScreenHeight() / 3.0f, 80, GREEN, BLACK);
+    Color BgColor = {18, 18, 18, 255}, TitleBg = {31, 31, 31, 255}, TitleFontColor = {57, 255, 20, 255};
+
+    TextRec title("You won!", GetScreenWidth() / 2.0f, GetScreenHeight() / 3.0f, 80, TitleBg, TitleFontColor);
 
     std::filesystem::path workingDir = std::filesystem::current_path();
 
@@ -51,7 +55,7 @@ int WinScreen() {
     while(!WindowShouldClose() && !option) {
         BeginDrawing();
 
-        ClearBackground(WHITE);
+        ClearBackground(BgColor);
 
         title.Draw();
         continueBtn.Draw();
@@ -79,7 +83,7 @@ int WinScreen() {
 bool StartScreen() {
     Color BgColor = {18, 18, 18, 255}, TitleBg = {31, 31, 31, 255}, FontColor = {57, 255, 20, 255}, ButtonBg = {45, 45, 45, 255}, ButtonFontColor = {224, 224, 224, 255}, ButtonHoverBg = {57, 255, 20, 255}, ButtonHoverFont = {18, 18, 18, 255};
 
-    TextRec title("2048", GetScreenWidth() / 2.0f, GetScreenHeight() / 5.0f, 120, TitleBg, FontColor);
+    TextRec title("2048", GetScreenWidth() / 2.0f, GetScreenHeight() / 5.0f, 150, TitleBg, FontColor);
 
     TextButton start("Start game", GetScreenWidth() / 2.0f, 3 * GetScreenHeight() / 5.0f, 80, ButtonBg, ButtonHoverBg, ButtonFontColor, ButtonHoverFont);
     TextButton exit("Exit", GetScreenWidth() / 2.0f, 4 * GetScreenHeight() / 5.0f, 80, ButtonBg, ButtonHoverBg, ButtonFontColor, ButtonHoverFont);
