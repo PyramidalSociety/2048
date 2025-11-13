@@ -77,17 +77,19 @@ int WinScreen() {
 }
 
 bool StartScreen() {
-    TextRec title("2048", GetScreenWidth() / 2.0f, GetScreenHeight() / 5.0f, 120, GREEN, BLACK);
+    Color BgColor = {18, 18, 18, 255}, TitleBg = {31, 31, 31, 255}, FontColor = {57, 255, 20, 255}, ButtonBg = {45, 45, 45, 255}, ButtonFontColor = {224, 224, 224, 255}, ButtonHoverBg = {57, 255, 20, 255}, ButtonHoverFont = {18, 18, 18, 255};
 
-    TextButton start("Start game", GetScreenWidth() / 2.0f, 3 * GetScreenHeight() / 5.0f, 80, GREEN, DARKGREEN, BLACK, WHITE);
-    TextButton exit("Exit", GetScreenWidth() / 2.0f, 4 * GetScreenHeight() / 5.0f, 80, GREEN, DARKGREEN, BLACK, WHITE);
+    TextRec title("2048", GetScreenWidth() / 2.0f, GetScreenHeight() / 5.0f, 120, TitleBg, FontColor);
+
+    TextButton start("Start game", GetScreenWidth() / 2.0f, 3 * GetScreenHeight() / 5.0f, 80, ButtonBg, ButtonHoverBg, ButtonFontColor, ButtonHoverFont);
+    TextButton exit("Exit", GetScreenWidth() / 2.0f, 4 * GetScreenHeight() / 5.0f, 80, ButtonBg, ButtonHoverBg, ButtonFontColor, ButtonHoverFont);
 
     int shouldStart = 0;
 
     while(!WindowShouldClose() && !shouldStart) {
         BeginDrawing();
 
-        ClearBackground(WHITE);
+        ClearBackground(BgColor);
 
         title.Draw();
         start.Draw();
