@@ -2,13 +2,16 @@
 #include <filesystem>
 #include "../includes/win_lose_screen.hpp"
 #include "../includes/button.hpp"
+#include "../includes/background.hpp"
 
 int LoseScreen() {
-    Color BgColor = {18, 18, 18, 255}, TitleBg = {31, 31, 31, 255}, TitleFontColor = {57, 255, 20, 255};
+    Color TitleBg = {31, 31, 31, 255}, TitleFontColor = {57, 255, 20, 255};
 
     TextRec title("You lost!", GetScreenWidth() / 2.0f, GetScreenHeight() / 3.0f, 80, TitleBg, TitleFontColor);
 
     std::filesystem::path workingDir = std::filesystem::current_path();
+
+    Background background((workingDir / "textures/background.png").c_str());
 
     Button retry((workingDir / "textures/retry.png").c_str(), GetScreenWidth() / 3.0f, 2 * GetScreenHeight() / 3.0f, 200, 200);
     Button exit((workingDir / "textures/exit.png").c_str(), 2 * GetScreenWidth() / 3.0f, 2 * GetScreenHeight() / 3.0f, 200, 200);
@@ -18,7 +21,7 @@ int LoseScreen() {
     while(!WindowShouldClose() && !option) {
         BeginDrawing();
 
-        ClearBackground(BgColor);
+        background.Draw();
 
         title.Draw();
         exit.Draw();
@@ -40,11 +43,13 @@ int LoseScreen() {
 }
 
 int WinScreen() {
-    Color BgColor = {18, 18, 18, 255}, TitleBg = {31, 31, 31, 255}, TitleFontColor = {57, 255, 20, 255};
+    Color TitleBg = {31, 31, 31, 255}, TitleFontColor = {57, 255, 20, 255};
 
     TextRec title("You won!", GetScreenWidth() / 2.0f, GetScreenHeight() / 3.0f, 80, TitleBg, TitleFontColor);
 
     std::filesystem::path workingDir = std::filesystem::current_path();
+
+    Background background((workingDir / "textures/background.png").c_str());
 
     Button continueBtn((workingDir / "textures/continue.png").c_str(), GetScreenWidth() / 4.0f, 2 * GetScreenHeight() / 3.0f, 200, 200);
     Button retry((workingDir / "textures/retry.png").c_str(), 2 * GetScreenWidth() / 4.0f, 2 * GetScreenHeight() / 3.0f, 200, 200);
@@ -55,7 +60,7 @@ int WinScreen() {
     while(!WindowShouldClose() && !option) {
         BeginDrawing();
 
-        ClearBackground(BgColor);
+        background.Draw();
 
         title.Draw();
         continueBtn.Draw();
@@ -81,7 +86,11 @@ int WinScreen() {
 }
 
 bool StartScreen() {
-    Color BgColor = {18, 18, 18, 255}, TitleBg = {31, 31, 31, 255}, FontColor = {57, 255, 20, 255}, ButtonBg = {45, 45, 45, 255}, ButtonFontColor = {224, 224, 224, 255}, ButtonHoverBg = {57, 255, 20, 255}, ButtonHoverFont = {18, 18, 18, 255};
+    Color TitleBg = {31, 31, 31, 255}, FontColor = {57, 255, 20, 255}, ButtonBg = {45, 45, 45, 255}, ButtonFontColor = {224, 224, 224, 255}, ButtonHoverBg = {57, 255, 20, 255}, ButtonHoverFont = {18, 18, 18, 255};
+
+    std::filesystem::path workingDir = std::filesystem::current_path();
+
+    Background background((workingDir / "textures/background.png").c_str());
 
     TextRec title("2048", GetScreenWidth() / 2.0f, GetScreenHeight() / 5.0f, 150, TitleBg, FontColor);
 
@@ -93,7 +102,7 @@ bool StartScreen() {
     while(!WindowShouldClose() && !shouldStart) {
         BeginDrawing();
 
-        ClearBackground(BgColor);
+        background.Draw();
 
         title.Draw();
         start.Draw();
