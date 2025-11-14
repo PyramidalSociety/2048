@@ -71,8 +71,9 @@ void TextRec::Draw() {
     DrawTxt();
 }
 
-TextButton::TextButton(const char* text, float midX, float midY, float fontSize, Color COLOR, Color HOVERCOLOR, Color FONTCOLOR) : TextRec(text, midX, midY, fontSize, COLOR, FONTCOLOR) {
+TextButton::TextButton(const char* text, float midX, float midY, float fontSize, Color COLOR, Color HOVERCOLOR, Color FONTCOLOR, Color FONTHOVERCOLOR) : TextRec(text, midX, midY, fontSize, COLOR, FONTCOLOR) {
     this->HOVERCOLOR = HOVERCOLOR;
+    this->FONTHOVERCOLOR = FONTHOVERCOLOR;
 }
 
 void TextButton::DrawRec() {
@@ -84,6 +85,17 @@ void TextButton::DrawRec() {
         currColor = COLOR;
 
     DrawRectangleRounded(Rectangle{pos.x - fontSize / 4.0f, pos.y - fontSize / 4.0f, width + fontSize / 2.0f, height + fontSize / 2.0f}, 0.5, 0, currColor);
+}
+
+void TextButton::DrawTxt() {
+    Color currColor;
+
+    if(CheckCollisionPointRec(GetMousePosition(), Rectangle{pos.x - fontSize / 4.0f, pos.y - fontSize / 4.0f, width + fontSize / 2.0f, height + fontSize / 2.0f}))
+        currColor = FONTHOVERCOLOR;
+    else
+        currColor = FONTCOLOR;
+
+    DrawText(text, pos.x, pos.y, fontSize, currColor);
 }
 
 void TextButton::Draw() {

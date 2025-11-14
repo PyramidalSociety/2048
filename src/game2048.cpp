@@ -16,23 +16,41 @@ Game2048::Game2048() {
 }
 
 void Game2048::GenerateColors() {
-    tileColor[0] = {205, 193, 180, 255};
-    tileColor[1] = {238, 228, 218, 255};
-    tileColor[2] = {237, 224, 200, 255};
-    tileColor[3] = {242, 177, 121, 255};
-    tileColor[4] = {245, 149, 99, 255};
-    tileColor[5] = {246, 124, 95, 255};
-    tileColor[6] = {246, 94, 59, 255};
-    tileColor[7] = {237, 207, 114, 255};
-    tileColor[8] = {237, 204, 97, 255};
-    tileColor[9] = {237, 200, 80, 255};
-    tileColor[10] = {237, 197, 63, 255};
-    tileColor[11] = {237, 194, 46, 255};
-    tileColor[12] = {60, 58, 50, 255};
-    tileColor[13] = {55, 45, 35, 255};
-    tileColor[14] = {45, 35, 25, 255};
-    tileColor[15] = {35, 25, 15, 255};
-    tileColor[16] = {25, 15, 5, 255};
+    tileColor[0] = {29, 29, 29, 255};
+    tileColor[1] = {36, 36, 36, 255};
+    tileColor[2] = {43, 43, 43, 255};
+    tileColor[3] = {51, 51, 51, 255};
+    tileColor[4] = {13, 64, 5, 255};
+    tileColor[5] = {22, 96, 10, 255};
+    tileColor[6] = {27, 128, 15, 255};
+    tileColor[7] = {32, 153, 20, 255};
+    tileColor[8] = {39, 179, 27, 255};
+    tileColor[9] = {45, 208, 33, 255};
+    tileColor[10] = {53, 230, 41, 255};
+    tileColor[11] = {57, 255, 20, 255};
+    tileColor[12] = {96, 255, 71, 255};
+    tileColor[13] = {128, 255, 104, 255};
+    tileColor[14] = {160, 255, 136, 255};
+    tileColor[15] = {192, 255, 170, 255};
+    tileColor[16] = {224, 255, 203, 255};
+
+    tileFontColor[0] = {119, 119, 119, 255};
+    tileFontColor[1] = {153, 153, 153, 255};
+    tileFontColor[2] = {170, 170, 170, 255};
+    tileFontColor[3] = {187, 187, 187, 255};
+    tileFontColor[4] = {224, 224, 224, 255};
+    tileFontColor[5] = {224, 224, 224, 255};
+    tileFontColor[6] = {224, 224, 224, 255};
+    tileFontColor[7] = {224, 224, 224, 255};
+    tileFontColor[8] = {224, 224, 224, 255};
+    tileFontColor[9] = {224, 224, 224, 255};
+    tileFontColor[10] = {18, 18, 18, 255};
+    tileFontColor[11] = {18, 18, 18, 255};
+    tileFontColor[12] = {18, 18, 18, 255};
+    tileFontColor[13] = {18, 18, 18, 255};
+    tileFontColor[14] = {18, 18, 18, 255};
+    tileFontColor[15] = {18, 18, 18, 255};
+    tileFontColor[16] = {18, 18, 18, 255};
 }
 
 void Game2048::Put2OnRandomPos(int currGrid[4][4]) {
@@ -183,10 +201,10 @@ void Game2048::Update() {
 }
 
 void Game2048::DrawTile(float midX, float midY, float tileDim, float fontSize, const char* text, int valTile) {
-    DrawRectangle(midX - tileDim / 2.0, midY - tileDim / 2.0, tileDim, tileDim, tileColor[valTile]);
+    DrawRectangleRounded(Rectangle{midX - tileDim / 2.0f + tileDim / 40.0f, midY - tileDim / 2.0f + tileDim / 40.0f, tileDim - tileDim / 20.0f, tileDim - tileDim / 20.0f}, 0.15, 0, tileColor[valTile]);
 
     if(valTile != 0)
-        DrawText(text, midX - MeasureText(text, fontSize) / 2.0, midY - fontSize / 2.0, fontSize, BLACK);
+        DrawText(text, midX - MeasureText(text, fontSize) / 2.0, midY - fontSize / 2.0, fontSize, tileFontColor[valTile]);
 }
 
 void Game2048::Draw() {
@@ -195,13 +213,6 @@ void Game2048::Draw() {
             DrawTile(j * len / 4 + len / 8, i * len / 4 + len / 8, len / 4, 60, TextFormat("%i", (1 << grid[i][j])), grid[i][j]);
         }
     }
-
-    DrawLine(0, len / 4, len, len / 4, BLACK);
-    DrawLine(0, 2 * len / 4, len, 2 * len / 4, BLACK);
-    DrawLine(0, 3 * len / 4, len, 3 * len / 4, BLACK);
-    DrawLine(len / 4, 0, len / 4, len, BLACK);
-    DrawLine(2 * len / 4, 0, 2 * len / 4, len, BLACK);
-    DrawLine(3 * len / 4, 0, 3 * len / 4, len, BLACK);
 }
 
 bool Game2048::GetUndo() {

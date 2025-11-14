@@ -28,14 +28,13 @@ public:
 class TextRec {
 private:
     void DrawRec();
+    void DrawTxt();
 protected:
     const char* text;
     float fontSize;
     float width, height;
     Color COLOR, FONTCOLOR;
     Vector2 pos;
-
-    void DrawTxt();
 public:
     TextRec(const char* text, float midX, float midY, float fontSize, Color COLOR, Color FONTCOLOR);
     void Draw();
@@ -43,11 +42,12 @@ public:
 
 class TextButton : public TextRec {
 private:
-    Color HOVERCOLOR;
+    Color HOVERCOLOR, FONTHOVERCOLOR;
 
     void DrawRec();
+    void DrawTxt();
 public:
-    TextButton(const char* text, float midX, float midY, float fontSize, Color COLOR, Color HOVERCOLOR, Color FONTCOLOR);
+    TextButton(const char* text, float midX, float midY, float fontSize, Color COLOR, Color HOVERCOLOR, Color FONTCOLOR, Color FONTHOVERCOLOR);
 
     void Draw();
 
