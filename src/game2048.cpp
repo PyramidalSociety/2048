@@ -87,7 +87,39 @@ std::vector<int> Game2048::Reduce(std::vector<int> v) {
     return reduced;
 }
 
-void Game2048::UpdateUp(int currGrid[4][4], int newGrid[4][4]) {
+bool Game2048::verifyChanged(int newGrid[4][4]) {
+    bool changed = false;
+
+    for(int i = 0; i < 4; i++) {
+        for(int j = 0; j < 4; j++) {
+            if(grid[i][j] != newGrid[i][j])
+                changed = true;
+        }
+    }
+
+    if(!changed)
+        return 0;
+
+    availableUndo = true;
+
+    for(int i = 0; i < 4; i++) {
+        for(int j = 0; j < 4; j++)
+            last[i][j] = grid[i][j];
+    }
+
+    for(int i = 0; i < 4; i++) {
+        for(int j = 0; j < 4; j++)
+            grid[i][j] = newGrid[i][j];
+    }
+
+    Put2OnRandomPos(grid);
+
+    return 1;
+}
+
+void Game2048::UpdateUp(int currGrid[4][4]) {
+    int newGrid[4][4];
+
     std::vector<int> v;
     for(int j = 0; j < 4; j++) {
         v.clear();
@@ -103,9 +135,32 @@ void Game2048::UpdateUp(int currGrid[4][4], int newGrid[4][4]) {
         for(int i = 0, vi = 0; vi < v.size(); i++, vi++)
             newGrid[i][j] = v[vi];
     }
+
+    bool changed = verifyChanged(newGrid);
+
+    if(!changed)
+        return;
+
+    for(int j = 0; j < 4; j++) {
+        int iNew = 0;
+        bool taken = false;
+        for(int i = 0; i < 4; i++) {
+            if(last[i][j] == 0)
+                continue;
+            nextPos[i][j] = {1.0f * iNew, 1.0f * j};
+            if(last[i][j] + 1 == grid[iNew][j] && !taken)
+                taken = 1;
+            else {
+                taken = 0;
+                iNew++;
+            }
+        }
+    }
 }
 
-void Game2048::UpdateDown(int currGrid[4][4], int newGrid[4][4]) {
+void Game2048::UpdateDown(int currGrid[4][4]) {
+    int newGrid[4][4];
+
     std::vector<int> v;
     for(int j = 0; j < 4; j++) {
         v.clear();
@@ -121,9 +176,32 @@ void Game2048::UpdateDown(int currGrid[4][4], int newGrid[4][4]) {
         for(int i = 3, vi = 0; vi < v.size(); i--, vi++)
             newGrid[i][j] = v[vi];
     }
+
+    bool changed = verifyChanged(newGrid);
+
+    if(!changed)
+        return;
+
+    for(int j = 0; j < 4; j++) {
+        int iNew = 3;
+        bool taken = false;
+        for(int i = 3; i >= 0; i--) {
+            if(last[i][j] == 0)
+                continue;
+            nextPos[i][j] = {1.0f * iNew, 1.0f * j};
+            if(last[i][j] + 1 == grid[iNew][j] && !taken)
+                taken = 1;
+            else {
+                taken = 0;
+                iNew--;
+            }
+        }
+    }
 }
 
-void Game2048::UpdateLeft(int currGrid[4][4], int newGrid[4][4]) {
+void Game2048::UpdateLeft(int currGrid[4][4]) {
+    int newGrid[4][4];
+
     std::vector<int> v;
     for(int i = 0; i < 4; i++) {
         v.clear();
@@ -139,9 +217,32 @@ void Game2048::UpdateLeft(int currGrid[4][4], int newGrid[4][4]) {
         for(int j = 0, vi = 0; vi < v.size(); j++, vi++)
             newGrid[i][j] = v[vi];
     }
+
+    bool changed = verifyChanged(newGrid);
+
+    if(!changed)
+        return;
+
+    for(int i = 0; i < 4; i++) {
+        int jNew = 0;
+        bool taken = false;
+        for(int j = 0; j < 4; j++) {
+            if(last[i][j] == 0)
+                continue;
+            nextPos[i][j] = {1.0f * i, 1.0f * jNew};
+            if(last[i][j] + 1 == grid[i][jNew] && !taken)
+                taken = 1;
+            else {
+                taken = 0;
+                jNew++;
+            }
+        }
+    }
 }
 
-void Game2048::UpdateRight(int currGrid[4][4], int newGrid[4][4]) {
+void Game2048::UpdateRight(int currGrid[4][4]) {
+    int newGrid[4][4];
+
     std::vector<int> v;
     for(int i = 0; i < 4; i++) {
         v.clear();
@@ -157,47 +258,40 @@ void Game2048::UpdateRight(int currGrid[4][4], int newGrid[4][4]) {
         for(int j = 3, vi = 0; vi < v.size(); j--, vi++)
             newGrid[i][j] = v[vi];
     }
-}
 
-void Game2048::Update() {
-    int newGrid[4][4];
-
-    if(IsKeyPressed(KEY_UP))
-        UpdateUp(grid, newGrid);
-    else if(IsKeyPressed(KEY_DOWN))
-        UpdateDown(grid, newGrid);
-    else if(IsKeyPressed(KEY_LEFT))
-        UpdateLeft(grid, newGrid);
-    else if(IsKeyPressed(KEY_RIGHT))
-        UpdateRight(grid, newGrid);
-    else
-        return;
-
-    bool changed = false;
-
-    for(int i = 0; i < 4; i++) {
-        for(int j = 0; j < 4; j++) {
-            if(grid[i][j] != newGrid[i][j])
-                changed = true;
-        }
-    }
+    bool changed = verifyChanged(newGrid);
 
     if(!changed)
         return;
 
-    availableUndo = true;
-
     for(int i = 0; i < 4; i++) {
-        for(int j = 0; j < 4; j++)
-            last[i][j] = grid[i][j];
+        int jNew = 3;
+        bool taken = true;
+        for(int j = 3; j >= 0; j--) {
+            if(last[i][j] + 1 == grid[i][jNew])
+                continue;
+            nextPos[i][j] = {1.0f * i, 1.0f * jNew};
+            if(last[i][j] + 1 == grid[i][jNew] && !taken)
+                taken = 1;
+            else {
+                taken = 0;
+                jNew--;
+            }
+        }
     }
+}
 
-    for(int i = 0; i < 4; i++) {
-        for(int j = 0; j < 4; j++)
-            grid[i][j] = newGrid[i][j];
-    }
-
-    Put2OnRandomPos(grid);
+void Game2048::Update() {
+    if(IsKeyPressed(KEY_UP))
+        UpdateUp(grid);
+    else if(IsKeyPressed(KEY_DOWN))
+        UpdateDown(grid);
+    else if(IsKeyPressed(KEY_LEFT))
+        UpdateLeft(grid);
+    else if(IsKeyPressed(KEY_RIGHT))
+        UpdateRight(grid);
+    else
+        return;
 }
 
 void Game2048::DrawTile(float midX, float midY, float tileDim, float fontSize, const char* text, int valTile) {

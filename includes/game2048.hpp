@@ -16,10 +16,13 @@ private:
     std::vector<int> Reduce(std::vector<int> v);
     void DrawTile(float midX, float midY, float tileDim, float fontSize, const char* text, int valTile);
 
-    void UpdateUp(int currGrid[4][4], int newGrid[4][4]);
-    void UpdateDown(int currGrid[4][4], int newGrid[4][4]);
-    void UpdateLeft(int currGrid[4][4], int newGrid[4][4]);
-    void UpdateRight(int currGrid[4][4], int newGrid[4][4]);
+    void UpdateUp(int currGrid[4][4]);
+    void UpdateDown(int currGrid[4][4]);
+    void UpdateLeft(int currGrid[4][4]);
+    void UpdateRight(int currGrid[4][4]);
+    bool verifyChanged(int newGrid[4][4]);
+
+    Vector2 nextPos[4][4];
 public:
     Game2048();
 
