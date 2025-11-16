@@ -23,12 +23,14 @@ private:
     bool verifyChanged(int newGrid[4][4]);
 
     Vector2 nextPos[4][4];
+    float defaultAnim = 0.15;
+    float animTimer = 0;
 public:
     Game2048();
 
     void Draw();
     void Update();
-
+    void UpdateAnim(float frameTime);
     bool GetUndo();
     void Undo();
 

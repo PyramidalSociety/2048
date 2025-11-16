@@ -51,6 +51,8 @@ bool gameplay() {
         if(exit.IsClicked())
             option = 2;
 
+        game.UpdateAnim(GetFrameTime());
+
         EndDrawing();
     }
 

@@ -141,6 +141,8 @@ void Game2048::UpdateUp(int currGrid[4][4]) {
     if(!changed)
         return;
 
+    animTimer = defaultAnim;
+
     for(int j = 0; j < 4; j++) {
         int iNew = 0;
         bool taken = false;
@@ -181,6 +183,8 @@ void Game2048::UpdateDown(int currGrid[4][4]) {
 
     if(!changed)
         return;
+
+    animTimer = defaultAnim;
 
     for(int j = 0; j < 4; j++) {
         int iNew = 3;
@@ -223,6 +227,8 @@ void Game2048::UpdateLeft(int currGrid[4][4]) {
     if(!changed)
         return;
 
+    animTimer = defaultAnim;
+
     for(int i = 0; i < 4; i++) {
         int jNew = 0;
         bool taken = false;
@@ -264,11 +270,13 @@ void Game2048::UpdateRight(int currGrid[4][4]) {
     if(!changed)
         return;
 
+    animTimer = defaultAnim;
+
     for(int i = 0; i < 4; i++) {
         int jNew = 3;
-        bool taken = true;
+        bool taken = false;
         for(int j = 3; j >= 0; j--) {
-            if(last[i][j] + 1 == grid[i][jNew])
+            if(last[i][j] == 0)
                 continue;
             nextPos[i][j] = {1.0f * i, 1.0f * jNew};
             if(last[i][j] + 1 == grid[i][jNew] && !taken)
@@ -302,11 +310,36 @@ void Game2048::DrawTile(float midX, float midY, float tileDim, float fontSize, c
 }
 
 void Game2048::Draw() {
-    for(int i = 0; i < 4; i++) {
-        for(int j = 0; j < 4; j++) {
-            DrawTile(j * len / 4 + len / 8, i * len / 4 + len / 8, len / 4, 60, TextFormat("%i", (1 << grid[i][j])), grid[i][j]);
+    if(animTimer > 0) {
+        for(int i = 0; i < 4; i++) {
+            for(int j = 0; j < 4; j++) {
+                if(last[i][j] == 0)
+                    DrawTile(j * len / 4 + len / 8, i * len / 4 + len / 8, len / 4, 60, TextFormat("%i", (1 << last[i][j])), last[i][j]);
+            }
         }
     }
+
+    for(int i = 0; i < 4; i++) {
+        for(int j = 0; j < 4; j++) {
+            if(animTimer <= 0) {
+                animTimer = 0;
+                DrawTile(j * len / 4 + len / 8, i * len / 4 + len / 8, len / 4, 60, TextFormat("%i", (1 << grid[i][j])), grid[i][j]);
+                continue;
+            }
+            if(last[i][j] == 0)
+                continue;
+            float lastMidX = j * len / 4 + len / 8, lastMidY = i * len / 4 + len / 8;
+            float newMidX = nextPos[i][j].y * len / 4 + len / 8, newMidY = nextPos[i][j].x * len / 4 + len / 8;
+            float distX = newMidX - lastMidX, distY = newMidY - lastMidY;
+            distX *= (animTimer * (1.0f / defaultAnim));
+            distY *= (animTimer * (1.0f / defaultAnim));
+            DrawTile(newMidX - distX, newMidY - distY, len / 4, 60, TextFormat("%i", (1 << last[i][j])), last[i][j]);
+        }
+    }
+}
+
+void Game2048::UpdateAnim(float frameTime) {
+    animTimer -= frameTime;
 }
 
 bool Game2048::GetUndo() {
