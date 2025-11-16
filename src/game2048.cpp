@@ -313,8 +313,7 @@ void Game2048::Draw() {
     if(animTimer > 0) {
         for(int i = 0; i < 4; i++) {
             for(int j = 0; j < 4; j++) {
-                if(last[i][j] == 0)
-                    DrawTile(j * len / 4 + len / 8, i * len / 4 + len / 8, len / 4, 60, TextFormat("%i", (1 << last[i][j])), last[i][j]);
+                DrawTile(j * len / 4 + len / 8, i * len / 4 + len / 8, len / 4, 60, TextFormat("%i", (1 << last[i][j])), 0);
             }
         }
     }
