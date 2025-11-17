@@ -26,10 +26,9 @@ public:
 };
 
 class TextRec {
-private:
+protected:
     void DrawRec();
     void DrawTxt();
-protected:
     const char* text;
     float fontSize;
     float width, height;
@@ -52,4 +51,12 @@ public:
     void Draw();
 
     bool IsClicked();
+};
+
+class ScoreTxt : public TextRec {
+private:
+    Vector2 mid;
+public:
+    ScoreTxt(float midX, float midY, float fontSize, Color COLOR, Color FONTCOLOR);
+    void Draw(int score);
 };

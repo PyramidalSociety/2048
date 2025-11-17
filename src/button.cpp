@@ -108,3 +108,16 @@ bool TextButton::IsClicked() {
 
     return (CheckCollisionPointRec(GetMousePosition(), rec) && IsMouseButtonPressed(MOUSE_LEFT_BUTTON));
 }
+
+ScoreTxt::ScoreTxt(float midX, float midY, float fontSize, Color COLOR, Color FONTCOLOR) : TextRec("Score: 0", midX, midY, fontSize, COLOR, FONTCOLOR) {
+    mid.x = midX;
+    mid.y = midY;
+}
+
+void ScoreTxt::Draw(int score) {
+    text = TextFormat("Score: %i", score);
+    pos.x = mid.x - MeasureText(text, fontSize) / 2.0f;
+    width = MeasureText(text, fontSize);
+    DrawRec();
+    DrawTxt();
+}
