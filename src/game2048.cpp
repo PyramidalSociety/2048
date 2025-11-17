@@ -150,9 +150,10 @@ void Game2048::UpdateUp(int currGrid[4][4]) {
             if(last[i][j] == 0)
                 continue;
             nextPos[i][j] = {1.0f * iNew, 1.0f * j};
-            if(last[i][j] + 1 == grid[iNew][j] && !taken)
+            if(last[i][j] + 1 == grid[iNew][j] && !taken) {
                 taken = 1;
-            else {
+                score += (1 << grid[iNew][j]);
+            } else {
                 taken = 0;
                 iNew++;
             }
@@ -193,9 +194,10 @@ void Game2048::UpdateDown(int currGrid[4][4]) {
             if(last[i][j] == 0)
                 continue;
             nextPos[i][j] = {1.0f * iNew, 1.0f * j};
-            if(last[i][j] + 1 == grid[iNew][j] && !taken)
+            if(last[i][j] + 1 == grid[iNew][j] && !taken) {
                 taken = 1;
-            else {
+                score += (1 << grid[iNew][j]);
+            } else {
                 taken = 0;
                 iNew--;
             }
@@ -236,9 +238,10 @@ void Game2048::UpdateLeft(int currGrid[4][4]) {
             if(last[i][j] == 0)
                 continue;
             nextPos[i][j] = {1.0f * i, 1.0f * jNew};
-            if(last[i][j] + 1 == grid[i][jNew] && !taken)
+            if(last[i][j] + 1 == grid[i][jNew] && !taken) {
                 taken = 1;
-            else {
+                score += (1 << grid[i][jNew]);
+            } else {
                 taken = 0;
                 jNew++;
             }
@@ -279,9 +282,10 @@ void Game2048::UpdateRight(int currGrid[4][4]) {
             if(last[i][j] == 0)
                 continue;
             nextPos[i][j] = {1.0f * i, 1.0f * jNew};
-            if(last[i][j] + 1 == grid[i][jNew] && !taken)
+            if(last[i][j] + 1 == grid[i][jNew] && !taken) {
                 taken = 1;
-            else {
+                score += (1 << grid[i][jNew]);
+            } else {
                 taken = 0;
                 jNew--;
             }
@@ -394,4 +398,8 @@ bool Game2048::checkWin() {
 
 void Game2048::continueGame() {
     target++;
+}
+
+int Game2048::getScore() {
+    return score;
 }

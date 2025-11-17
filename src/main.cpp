@@ -8,11 +8,14 @@ bool gameplay() {
     Game2048 game;
 
     Color BgColor = {18, 18, 18, 255};
+    Color ScoreBg = {31, 31, 31, 255}, ScoreFontColor = {57, 255, 20, 255};
+
+    ScoreTxt score(1000 + (GetScreenWidth() - 1000) / 2.0f, GetScreenHeight() / 6.0f, 60, ScoreBg, ScoreFontColor);
 
     std::filesystem::path workingDir = std::filesystem::current_path();
-    UndoButton undo((workingDir / "textures/undo.png").c_str(), (workingDir / "textures/undo_gray.png").c_str(), 1000 + (GetScreenWidth() - 1000) / 2.0f, GetScreenHeight() / 4.0f, 200, 200);
-    Button retry((workingDir / "textures/retry.png").c_str(), 1000 + (GetScreenWidth() - 1000) / 2.0f, 2 * GetScreenHeight() / 4.0f, 200, 200);
-    Button exit((workingDir / "textures/exit.png").c_str(), 1000 + (GetScreenWidth() - 1000) / 2.0f, 3 * GetScreenHeight() / 4.0f, 200, 200);
+    UndoButton undo((workingDir / "textures/undo.png").c_str(), (workingDir / "textures/undo_gray.png").c_str(), 1000 + (GetScreenWidth() - 1000) / 2.0f, 3 * GetScreenHeight() / 6.0f, 150, 150);
+    Button retry((workingDir / "textures/retry.png").c_str(), 1000 + (GetScreenWidth() - 1000) / 2.0f, 4 * GetScreenHeight() / 6.0f, 150, 150);
+    Button exit((workingDir / "textures/exit.png").c_str(), 1000 + (GetScreenWidth() - 1000) / 2.0f, 5 * GetScreenHeight() / 6.0f, 150, 150);
 
     int option = 0;
 
@@ -41,6 +44,7 @@ bool gameplay() {
             game.Undo();
 
         game.Draw();
+        score.Draw(game.getScore());
         undo.Draw(game.GetUndo());
         retry.Draw();
         exit.Draw();
@@ -63,7 +67,7 @@ bool gameplay() {
 }
 
 int main() {
-    InitWindow(1300, 1000, "2048");
+    InitWindow(1250, 1000, "2048");
     SetTargetFPS(60);
 
     int shouldStart = StartScreen();
