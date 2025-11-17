@@ -86,13 +86,13 @@ int WinScreen() {
 }
 
 bool StartScreen() {
-    Color TitleBg = {31, 31, 31, 255}, FontColor = {57, 255, 20, 255}, ButtonBg = {45, 45, 45, 255}, ButtonFontColor = {224, 224, 224, 255}, ButtonHoverBg = {57, 255, 20, 255}, ButtonHoverFont = {18, 18, 18, 255};
+    Color TitleBg = {31, 31, 31, 255}, TitleFontColor = {57, 255, 20, 255}, ButtonBg = {45, 45, 45, 255}, ButtonFontColor = {224, 224, 224, 255}, ButtonHoverBg = {57, 255, 20, 255}, ButtonHoverFont = {18, 18, 18, 255};
 
     std::filesystem::path workingDir = std::filesystem::current_path();
 
     Background background((workingDir / "textures/background.png").c_str());
 
-    TextRec title("2048", GetScreenWidth() / 2.0f, GetScreenHeight() / 5.0f, 150, TitleBg, FontColor);
+    TextRec title("2048", GetScreenWidth() / 2.0f, GetScreenHeight() / 5.0f, 150, TitleBg, TitleFontColor);
 
     TextButton start("Start game", GetScreenWidth() / 2.0f, 3 * GetScreenHeight() / 5.0f, 80, ButtonBg, ButtonHoverBg, ButtonFontColor, ButtonHoverFont);
     TextButton exit("Exit", GetScreenWidth() / 2.0f, 4 * GetScreenHeight() / 5.0f, 80, ButtonBg, ButtonHoverBg, ButtonFontColor, ButtonHoverFont);
