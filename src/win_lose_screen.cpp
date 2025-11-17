@@ -27,7 +27,7 @@ int LoseScreen() {
         exit.Draw();
         retry.Draw();
 
-        if(retry.IsClicked())
+        if(retry.IsClicked() || IsKeyPressed(KEY_R))
             option = 1;
 
         if(exit.IsClicked())
@@ -67,13 +67,13 @@ int WinScreen() {
         retry.Draw();
         exit.Draw();
 
-        if(retry.IsClicked())
+        if(retry.IsClicked() || IsKeyPressed(KEY_R))
             option = 1;
 
         if(exit.IsClicked())
             option = 2;
 
-        if(continueBtn.IsClicked())
+        if(continueBtn.IsClicked() || IsKeyPressed(KEY_ENTER))
             option = 3;
 
         EndDrawing();
@@ -108,7 +108,7 @@ bool StartScreen() {
         start.Draw();
         exit.Draw();
 
-        if(start.IsClicked())
+        if(start.IsClicked() || IsKeyPressed(KEY_ENTER))
             shouldStart = 1;
 
         if(exit.IsClicked())

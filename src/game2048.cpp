@@ -294,13 +294,13 @@ void Game2048::UpdateRight(int currGrid[4][4]) {
 }
 
 void Game2048::Update() {
-    if(IsKeyPressed(KEY_UP))
+    if(IsKeyPressed(KEY_UP) || IsKeyPressed(KEY_W))
         UpdateUp(grid);
-    else if(IsKeyPressed(KEY_DOWN))
+    else if(IsKeyPressed(KEY_DOWN) || IsKeyPressed(KEY_S))
         UpdateDown(grid);
-    else if(IsKeyPressed(KEY_LEFT))
+    else if(IsKeyPressed(KEY_LEFT) || IsKeyPressed(KEY_A))
         UpdateLeft(grid);
-    else if(IsKeyPressed(KEY_RIGHT))
+    else if(IsKeyPressed(KEY_RIGHT) || IsKeyPressed(KEY_D))
         UpdateRight(grid);
     else
         return;

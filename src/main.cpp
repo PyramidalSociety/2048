@@ -49,7 +49,7 @@ bool gameplay() {
         retry.Draw();
         exit.Draw();
 
-        if(retry.IsClicked())
+        if(retry.IsClicked() || IsKeyPressed(KEY_R))
             option = 1;
 
         if(exit.IsClicked())
