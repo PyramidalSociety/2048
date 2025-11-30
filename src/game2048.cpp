@@ -143,6 +143,8 @@ void Game2048::UpdateUp(int currGrid[4][4]) {
 
     animTimer = defaultAnim;
 
+    lastScore = score;
+
     for(int j = 0; j < 4; j++) {
         int iNew = 0;
         bool taken = false;
@@ -186,6 +188,8 @@ void Game2048::UpdateDown(int currGrid[4][4]) {
         return;
 
     animTimer = defaultAnim;
+
+    lastScore = score;
 
     for(int j = 0; j < 4; j++) {
         int iNew = 3;
@@ -231,6 +235,8 @@ void Game2048::UpdateLeft(int currGrid[4][4]) {
 
     animTimer = defaultAnim;
 
+    lastScore = score;
+
     for(int i = 0; i < 4; i++) {
         int jNew = 0;
         bool taken = false;
@@ -274,6 +280,8 @@ void Game2048::UpdateRight(int currGrid[4][4]) {
         return;
 
     animTimer = defaultAnim;
+
+    lastScore = score;
 
     for(int i = 0; i < 4; i++) {
         int jNew = 3;
@@ -359,6 +367,8 @@ void Game2048::Undo() {
             grid[i][j] = last[i][j];
         }
     }
+
+    score = lastScore;
 }
 
 bool Game2048::checkLose() {
