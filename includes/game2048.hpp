@@ -8,6 +8,7 @@ private:
     int grid[4][4], last[4][4];
     int target = 11;
     int score = 0;
+    int lastScore = 0;
     float len = 1000;
     bool availableUndo = false;
     Color tileColor[17], tileFontColor[17];
